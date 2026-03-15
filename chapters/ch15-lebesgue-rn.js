@@ -1,0 +1,1161 @@
+// === Chapter 15: Lebesgue Measure on ℝⁿ ===
+window.CHAPTERS = window.CHAPTERS || [];
+window.CHAPTERS.push({
+    id: 'ch15',
+    number: 15,
+    title: 'Lebesgue Measure on \u211Dⁿ',
+    subtitle: 'Higher-dimensional integration: the change of variables formula and coordinate transformations.',
+    sections: [
+        // ========== SECTION 1: Lebesgue Measure in ℝⁿ ==========
+        {
+            id: 'ch15-sec01',
+            title: 'Lebesgue Measure in \u211Dⁿ',
+            content: `
+
+<div class="env-block intuition">
+    <div class="env-title">Measure Theory in Higher Dimensions</div>
+    <div class="env-body">
+        <p>Chapter 14 built product measures and the Fubini-Tonelli theorems. Now we apply these tools to construct and study Lebesgue measure on \\(\\mathbb{R}^n\\), the fundamental measure of \\(n\\)-dimensional volume. The interplay between measure theory and geometry comes alive in higher dimensions: linear transformations scale measure by the absolute value of the determinant, and the change of variables formula provides the definitive generalization of integration by substitution.</p>
+    </div>
+</div>
+
+<p class="section-roadmap"><strong>Section goal:</strong> Construct \\(n\\)-dimensional Lebesgue measure as the product of one-dimensional Lebesgue measures, verify that it assigns the expected volume to boxes, and establish basic properties (translation invariance, regularity).</p>
+
+<h2>15.1 Lebesgue Measure in \\(\\mathbb{R}^n\\)</h2>
+
+<p>Having developed product measures and the Fubini-Tonelli theorems in the previous chapter, we now construct the fundamental measure on \\(\\mathbb{R}^n\\) and study its rich geometric properties. The \\(n\\)-dimensional Lebesgue measure is the natural extension of length, area, and volume to arbitrary dimension.</p>
+
+<h3>Construction via Product Measure</h3>
+
+<div class="env-block definition">
+<strong>Definition 15.1.1 (Lebesgue Measure on \\(\\mathbb{R}^n\\)).</strong> The <em>\\(n\\)-dimensional Lebesgue measure</em> \\(m_n\\) on \\(\\mathbb{R}^n\\) is defined as the completion of the \\(n\\)-fold product measure:
+\\[
+m_n = \\underbrace{m_1 \\times m_1 \\times \\cdots \\times m_1}_{n \\text{ times}},
+\\]
+where \\(m_1\\) is the Lebesgue measure on \\(\\mathbb{R}\\). The domain of \\(m_n\\) is the \\(\\sigma\\)-algebra \\(\\mathcal{L}(\\mathbb{R}^n)\\) of <em>Lebesgue measurable subsets</em> of \\(\\mathbb{R}^n\\).
+</div>
+
+<div class="env-block remark">
+<strong>Remark 15.1.2.</strong> Equivalently, one can construct \\(m_n\\) via Carath&eacute;odory's extension theorem. Define the outer measure
+\\[
+m_n^*(E) = \\inf \\left\\{ \\sum_{j=1}^\\infty \\mathrm{vol}(R_j) : E \\subseteq \\bigcup_{j=1}^\\infty R_j,\\; R_j \\text{ are rectangles} \\right\\},
+\\]
+where a <em>rectangle</em> \\(R = I_1 \\times \\cdots \\times I_n\\) is a product of bounded intervals and \\(\\mathrm{vol}(R) = \\prod_{k=1}^n |I_k|\\). The two constructions yield the same measure.
+</div>
+
+<div class="env-block theorem">
+<strong>Theorem 15.1.3 (Properties of \\(m_n\\)).</strong> The Lebesgue measure \\(m_n\\) on \\(\\mathbb{R}^n\\) satisfies:
+<ol>
+<li><strong>Normalization:</strong> \\(m_n([0,1]^n) = 1\\).</li>
+<li><strong>Translation invariance:</strong> \\(m_n(E + x) = m_n(E)\\) for all \\(E \\in \\mathcal{L}(\\mathbb{R}^n)\\) and \\(x \\in \\mathbb{R}^n\\).</li>
+<li><strong>Regularity:</strong> For every measurable set \\(E\\),
+\\[
+m_n(E) = \\inf\\{m_n(U) : U \\supseteq E,\\; U \\text{ open}\\} = \\sup\\{m_n(K) : K \\subseteq E,\\; K \\text{ compact}\\}.
+\\]</li>
+<li><strong>Completeness:</strong> Every subset of a set of measure zero is measurable.</li>
+<li><strong>\\(\\sigma\\)-finiteness:</strong> \\(\\mathbb{R}^n = \\bigcup_{k=1}^\\infty [-k, k]^n\\), and each cube has finite measure.</li>
+</ol>
+</div>
+
+<div class="env-block proof">
+<strong>Proof sketch.</strong> Properties (1) and (5) follow directly from the product construction. Translation invariance (2) reduces to the one-dimensional case since \\(m_1\\) is translation-invariant and the product of translated intervals equals the translated product. Regularity (3) follows from the regularity of \\(m_1\\) and the structure of product topology. Completeness (4) is built into the completion step. \\(\\square\\)
+</div>
+
+<h3>Borel Sets in \\(\\mathbb{R}^n\\)</h3>
+
+<div class="env-block theorem">
+<strong>Proposition 15.1.4.</strong> The Borel \\(\\sigma\\)-algebra \\(\\mathcal{B}(\\mathbb{R}^n)\\) satisfies
+\\[
+\\mathcal{B}(\\mathbb{R}^n) = \\mathcal{B}(\\mathbb{R}) \\otimes \\cdots \\otimes \\mathcal{B}(\\mathbb{R}).
+\\]
+That is, the Borel \\(\\sigma\\)-algebra of the product topology equals the product of the Borel \\(\\sigma\\)-algebras. In particular, \\(\\mathcal{B}(\\mathbb{R}^n) \\subseteq \\mathcal{L}(\\mathbb{R}^n)\\).
+</div>
+
+<div class="env-block proof">
+<strong>Proof.</strong> The product topology on \\(\\mathbb{R}^n\\) is generated by open rectangles \\(U_1 \\times \\cdots \\times U_n\\) with each \\(U_i\\) open in \\(\\mathbb{R}\\). Each such rectangle lies in \\(\\mathcal{B}(\\mathbb{R})^{\\otimes n}\\), so \\(\\mathcal{B}(\\mathbb{R}^n) \\subseteq \\mathcal{B}(\\mathbb{R})^{\\otimes n}\\). Conversely, since \\(\\mathbb{R}\\) is second-countable, the projection maps \\(\\pi_k: \\mathbb{R}^n \\to \\mathbb{R}\\) are continuous and hence \\(\\mathcal{B}(\\mathbb{R}^n)\\)-measurable, giving \\(\\mathcal{B}(\\mathbb{R})^{\\otimes n} \\subseteq \\mathcal{B}(\\mathbb{R}^n)\\). \\(\\square\\)
+</div>
+
+<div class="viz-placeholder" data-viz="viz-product-measure-rn"></div>
+
+<div class="env-block definition">
+<strong>Definition 15.1.5 (Null Sets in \\(\\mathbb{R}^n\\)).</strong> A set \\(N \\subseteq \\mathbb{R}^n\\) is a <em>null set</em> (or has <em>measure zero</em>) if \\(m_n(N) = 0\\). Key examples:
+<ul>
+<li>Any set of the form \\(A \\times \\mathbb{R}^{n-k}\\) where \\(A \\subseteq \\mathbb{R}^k\\) with \\(m_k(A) = 0\\).</li>
+<li>Any countable subset of \\(\\mathbb{R}^n\\).</li>
+<li>Any smooth \\(k\\)-dimensional submanifold of \\(\\mathbb{R}^n\\) with \\(k < n\\) (e.g., a curve in \\(\\mathbb{R}^2\\) or a surface in \\(\\mathbb{R}^3\\)).</li>
+</ul>
+</div>
+
+<div class="env-block theorem">
+<strong>Proposition 15.1.6 (Uniqueness).</strong> Lebesgue measure \\(m_n\\) is the unique (up to completion) translation-invariant Borel measure on \\(\\mathbb{R}^n\\) satisfying \\(m_n([0,1]^n) = 1\\).
+</div>
+
+<div class="env-block proof">
+<strong>Proof.</strong> Let \\(\\mu\\) be another such measure. By translation invariance, for each \\(k \\in \\mathbb{N}\\), the unit cube can be partitioned into \\(k^n\\) translates of \\([0, 1/k)^n\\), each having the same \\(\\mu\\)-measure. Thus \\(\\mu([0,1/k)^n) = 1/k^n = m_n([0,1/k)^n)\\). Since \\(\\mu\\) and \\(m_n\\) agree on the semiring of half-open rectangles with rational endpoints, uniqueness of extension (Carath&eacute;odory) gives \\(\\mu = m_n\\) on \\(\\mathcal{B}(\\mathbb{R}^n)\\). \\(\\square\\)
+</div>
+`,
+            visualizations: [
+                {
+                    id: 'viz-product-measure-rn',
+                    title: 'Product Measure Construction in \\(\\mathbb{R}^2\\)',
+                    setup(body, controls) {
+                        const engine = new VizEngine(body, { scale: 55 });
+                        const ctx = engine.ctx;
+
+                        let nRects = 8;
+                        let showCovering = true;
+                        let targetShape = 'disk';
+
+                        VizEngine.createSlider(controls, 'Rectangles', 4, 40, nRects, 1, v => { nRects = Math.round(v); });
+
+                        const btnDisk = VizEngine.createButton(controls, 'Disk', () => { targetShape = 'disk'; });
+                        VizEngine.createButton(controls, 'Triangle', () => { targetShape = 'triangle'; });
+                        VizEngine.createButton(controls, 'Ring', () => { targetShape = 'ring'; });
+
+                        function inShape(x, y) {
+                            if (targetShape === 'disk') return x * x + y * y <= 4;
+                            if (targetShape === 'triangle') return x >= -2 && y >= -1.5 && x + y <= 2;
+                            if (targetShape === 'ring') {
+                                var r2 = x * x + y * y;
+                                return r2 >= 1 && r2 <= 4;
+                            }
+                            return false;
+                        }
+
+                        function draw() {
+                            engine.clear();
+                            engine.drawGrid();
+                            engine.drawAxes();
+
+                            // Draw the target shape outline
+                            if (targetShape === 'disk') {
+                                engine.drawCircle(0, 0, 2, null, engine.colors.blue, 2);
+                            } else if (targetShape === 'triangle') {
+                                engine.drawPolygon([[-2, -1.5], [2, -1.5], [-2, 3.5].map(function() { return [-2, -1.5]; })], null, engine.colors.blue, 2);
+                                // Draw triangle edges
+                                engine.drawSegment(-2, -1.5, 2, -1.5, engine.colors.blue, 2);
+                                engine.drawSegment(2, -1.5, -2, 3.5, engine.colors.blue, 2);
+                                engine.drawSegment(-2, 3.5, -2, -1.5, engine.colors.blue, 2);
+                            } else {
+                                engine.drawCircle(0, 0, 2, null, engine.colors.blue, 2);
+                                engine.drawCircle(0, 0, 1, null, engine.colors.blue, 2);
+                            }
+
+                            // Draw covering rectangles
+                            var step = 4.0 / nRects;
+                            var coveredArea = 0;
+                            for (var i = 0; i < nRects; i++) {
+                                for (var j = 0; j < nRects; j++) {
+                                    var rx = -2 + i * step;
+                                    var ry = -2 + j * step;
+                                    // Check if any corner or center of rect is in the shape
+                                    var pts = [
+                                        [rx, ry], [rx + step, ry], [rx, ry + step], [rx + step, ry + step],
+                                        [rx + step / 2, ry + step / 2]
+                                    ];
+                                    var anyIn = false;
+                                    var allIn = true;
+                                    for (var p = 0; p < pts.length; p++) {
+                                        if (inShape(pts[p][0], pts[p][1])) anyIn = true;
+                                        else allIn = false;
+                                    }
+                                    if (anyIn) {
+                                        var [sx1, sy1] = engine.toScreen(rx, ry + step);
+                                        var [sx2, sy2] = engine.toScreen(rx + step, ry);
+                                        if (allIn) {
+                                            ctx.fillStyle = engine.colors.teal + '44';
+                                            ctx.fillRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
+                                            ctx.strokeStyle = engine.colors.teal + '88';
+                                        } else {
+                                            ctx.fillStyle = engine.colors.orange + '22';
+                                            ctx.fillRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
+                                            ctx.strokeStyle = engine.colors.orange + '66';
+                                        }
+                                        ctx.lineWidth = 0.5;
+                                        ctx.strokeRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
+                                        coveredArea += step * step;
+                                    }
+                                }
+                            }
+
+                            // Info text
+                            engine.screenText('Shape: ' + targetShape, 12, 20, engine.colors.white, 13, 'left', 'top');
+                            engine.screenText('Grid: ' + nRects + ' x ' + nRects + ' = ' + (nRects * nRects) + ' cells', 12, 40, engine.colors.text, 12, 'left', 'top');
+                            engine.screenText('Approx area (outer): ' + coveredArea.toFixed(3), 12, 58, engine.colors.teal, 12, 'left', 'top');
+                            if (targetShape === 'disk') {
+                                engine.screenText('Exact area: ' + (Math.PI * 4).toFixed(3), 12, 76, engine.colors.blue, 12, 'left', 'top');
+                            }
+                        }
+
+                        engine.animate(function() { draw(); });
+                        return engine;
+                    }
+                }
+            ],
+            exercises: [
+                {
+                    question: 'Prove that if \\(E \\subseteq \\mathbb{R}^n\\) is a Lebesgue null set and \\(F \\subseteq E\\), then \\(F\\) is Lebesgue measurable and \\(m_n(F) = 0\\).',
+                    hint: 'Use the completeness of Lebesgue measure.',
+                    solution: 'Since \\(m_n\\) is the completion of the product measure, every subset of a set of measure zero is measurable. We have \\(F \\subseteq E\\) with \\(m_n(E) = 0\\). By definition of the complete measure, \\(F \\in \\mathcal{L}(\\mathbb{R}^n)\\). Since \\(0 \\le m_n(F) \\le m_n(E) = 0\\) by monotonicity, we conclude \\(m_n(F) = 0\\).'
+                },
+                {
+                    question: 'Let \\(E \\subseteq \\mathbb{R}^2\\) be a Lebesgue measurable set with \\(m_2(E) > 0\\). Must \\(E\\) contain a rectangle of positive measure?',
+                    hint: 'Consider the "fat Cantor set" construction. A set can have positive measure without containing any open set.',
+                    solution: 'No. Consider \\(E = C \\times C\\) where \\(C\\) is a fat Cantor set with \\(m_1(C) = 1/2\\). Then \\(m_2(E) = 1/4 > 0\\). However, \\(C\\) contains no interval, so \\(E\\) contains no open rectangle. More precisely, for any rectangle \\(I \\times J\\) with \\(I, J\\) intervals of positive length, \\(I \\setminus C \\neq \\emptyset\\), so \\(I \\times J \\not\\subseteq E\\). But the question asks about rectangles of positive measure (not necessarily open), and \\(C\\) does contain many sets of positive measure. In fact, \\(E\\) does contain many product sets \\(A \\times B\\) with \\(m_1(A), m_1(B) > 0\\), just no <em>open</em> rectangles.'
+                },
+                {
+                    question: 'Prove that any affine hyperplane \\(H = \\{x \\in \\mathbb{R}^n : a \\cdot x = c\\}\\) (where \\(a \\neq 0\\)) has \\(m_n(H) = 0\\).',
+                    hint: 'After a rotation, the hyperplane becomes \\(\\{x : x_1 = c/\\|a\\|\\}\\). Use the product structure.',
+                    solution: 'By a rotation (which preserves Lebesgue measure, as we shall prove in Section 15.2), we may assume \\(a = \\|a\\| e_1\\), so \\(H = \\{x : x_1 = c/\\|a\\|\\}\\). Then \\(H = \\{c/\\|a\\|\\} \\times \\mathbb{R}^{n-1}\\). By the product structure, \\(m_n(H) = m_1(\\{c/\\|a\\|\\}) \\cdot m_{n-1}(\\mathbb{R}^{n-1})\\). Since \\(m_1(\\{c/\\|a\\|\\}) = 0\\), we get \\(m_n(H) = 0\\), using the convention \\(0 \\cdot \\infty = 0\\) which holds for product measures.'
+                }
+            ]
+        },
+
+        // ========== SECTION 2: Linear Transformations & Measure ==========
+        {
+            id: 'ch15-sec02',
+            title: 'Linear Transformations & Measure',
+            content: `
+
+<p class="section-bridge"><em>A linear transformation \\(T: \\mathbb{R}^n \\to \\mathbb{R}^n\\) stretches, rotates, and reflects sets. How does this affect their measure? The answer, that \\(\\lambda_n(T(A)) = |\\det T| \\cdot \\lambda_n(A)\\), connects measure theory to linear algebra and is the foundation for the general change of variables formula.</em></p>
+
+<p class="section-roadmap"><strong>Section goal:</strong> Prove that Lebesgue measure transforms by the absolute determinant under linear maps, using the factorization of invertible matrices into elementary operations.</p>
+
+<h2>15.2 Linear Transformations and Measure</h2>
+
+<p>How does Lebesgue measure transform under linear maps? This question lies at the heart of the change of variables formula. The answer is beautifully simple: a linear map \\(T: \\mathbb{R}^n \\to \\mathbb{R}^n\\) scales measure by \\(|\\det T|\\).</p>
+
+<h3>The Main Theorem</h3>
+
+<div class="env-block theorem">
+<strong>Theorem 15.2.1 (Linear Change of Variables).</strong> Let \\(T: \\mathbb{R}^n \\to \\mathbb{R}^n\\) be a linear map. Then for every Lebesgue measurable set \\(E \\subseteq \\mathbb{R}^n\\),
+<ol>
+<li>\\(T(E)\\) is Lebesgue measurable, and</li>
+<li>\\(m_n(T(E)) = |\\det T| \\cdot m_n(E)\\).</li>
+</ol>
+Equivalently, for every nonnegative measurable function \\(f\\),
+\\[
+\\int_{\\mathbb{R}^n} f(Tx)\\, dm_n(x) = \\frac{1}{|\\det T|} \\int_{\\mathbb{R}^n} f(y)\\, dm_n(y)
+\\]
+when \\(\\det T \\neq 0\\).
+</div>
+
+<div class="env-block proof">
+<strong>Proof (outline).</strong> We decompose the proof into three steps.
+
+<p><strong>Step 1: Elementary row operations.</strong> Every invertible matrix can be written as a product of elementary matrices. There are three types:</p>
+<ul>
+<li><em>Type I (row swap):</em> Interchanges two coordinates. By Fubini's theorem and the symmetry of the product measure, \\(|\\det| = 1\\) and measure is preserved.</li>
+<li><em>Type II (row scaling):</em> Multiplies the \\(i\\)-th coordinate by \\(c \\neq 0\\). Then \\(|\\det| = |c|\\) and by the one-dimensional scaling property, \\(m_n(T(E)) = |c| \\cdot m_n(E)\\).</li>
+<li><em>Type III (row addition):</em> Replaces \\(x_i\\) with \\(x_i + cx_j\\). Then \\(|\\det| = 1\\), and by Fubini's theorem, applying a shear in one coordinate preserves the iterated integral.</li>
+</ul>
+
+<p><strong>Step 2: Composition.</strong> If \\(T = E_1 E_2 \\cdots E_k\\), then</p>
+\\[
+m_n(T(E)) = |\\det E_1| \\cdot m_n(E_2 \\cdots E_k(E)) = \\cdots = \\prod_{j=1}^k |\\det E_j| \\cdot m_n(E) = |\\det T| \\cdot m_n(E).
+\\]
+
+<p><strong>Step 3: Singular case.</strong> If \\(\\det T = 0\\), then \\(T(\\mathbb{R}^n)\\) is contained in a proper subspace, which has \\(n\\)-dimensional measure zero. Hence \\(m_n(T(E)) = 0 = |\\det T| \\cdot m_n(E)\\). \\(\\square\\)</p>
+</div>
+
+<div class="viz-placeholder" data-viz="viz-linear-transform-measure"></div>
+
+<h3>Consequences</h3>
+
+<div class="env-block corollary">
+<strong>Corollary 15.2.2 (Scaling).</strong> For \\(r > 0\\), \\(m_n(rE) = r^n \\, m_n(E)\\). In particular, the \\(n\\)-ball of radius \\(r\\) satisfies \\(m_n(B(0,r)) = r^n \\cdot m_n(B(0,1))\\).
+</div>
+
+<div class="env-block corollary">
+<strong>Corollary 15.2.3 (Rotational Invariance).</strong> If \\(T\\) is an orthogonal matrix (\\(T^{\\top}T = I\\)), then \\(|\\det T| = 1\\), so Lebesgue measure is invariant under rotations and reflections.
+</div>
+
+<h3>Affine Transformations</h3>
+
+<div class="env-block theorem">
+<strong>Proposition 15.2.4.</strong> Let \\(\\phi(x) = Tx + b\\) be an affine map with \\(T\\) invertible and \\(b \\in \\mathbb{R}^n\\). Then for every integrable \\(f\\),
+\\[
+\\int_{\\mathbb{R}^n} f(\\phi(x))\\, dm_n(x) = \\frac{1}{|\\det T|} \\int_{\\mathbb{R}^n} f(y)\\, dm_n(y).
+\\]
+</div>
+
+<div class="env-block proof">
+<strong>Proof.</strong> Combine the linear change of variables (Theorem 15.2.1) with translation invariance of \\(m_n\\). \\(\\square\\)
+</div>
+
+<div class="env-block example">
+<strong>Example 15.2.5.</strong> Let \\(E\\) be the ellipse \\(\\{(x,y) : x^2/a^2 + y^2/b^2 \\le 1\\}\\) with \\(a, b > 0\\). Setting \\(T = \\begin{pmatrix} a & 0 \\\\ 0 & b \\end{pmatrix}\\), we have \\(E = T(B(0,1))\\) where \\(B(0,1)\\) is the unit disk. Hence
+\\[
+m_2(E) = |\\det T| \\cdot m_2(B(0,1)) = ab \\cdot \\pi = \\pi ab.
+\\]
+</div>
+
+<div class="env-block example">
+<strong>Example 15.2.6.</strong> Let \\(T = \\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}\\). Then \\(|\\det T| = 6\\). The image of the unit square \\([0,1]^2\\) is a parallelogram with area \\(6 \\cdot 1 = 6\\).
+</div>
+`,
+            visualizations: [
+                {
+                    id: 'viz-linear-transform-measure',
+                    title: 'Linear Transformations and Area Scaling',
+                    setup(body, controls) {
+                        var engine = new VizEngine(body, { scale: 40 });
+                        var ctx = engine.ctx;
+
+                        var a = 2, b = 0.5, c = 0, d = 1.5;
+                        VizEngine.createSlider(controls, 'a (T[1,1])', -3, 3, a, 0.1, function(v) { a = v; });
+                        VizEngine.createSlider(controls, 'b (T[1,2])', -3, 3, b, 0.1, function(v) { b = v; });
+                        VizEngine.createSlider(controls, 'c (T[2,1])', -3, 3, c, 0.1, function(v) { c = v; });
+                        VizEngine.createSlider(controls, 'd (T[2,2])', -3, 3, d, 0.1, function(v) { d = v; });
+
+                        var showGrid = true;
+                        VizEngine.createButton(controls, 'Toggle Grid', function() { showGrid = !showGrid; });
+
+                        function draw() {
+                            engine.clear();
+                            engine.drawGrid();
+                            engine.drawAxes();
+
+                            var det = a * d - b * c;
+                            var M = [[a, b], [c, d]];
+
+                            // Draw original unit square
+                            engine.drawPolygon(
+                                [[0, 0], [1, 0], [1, 1], [0, 1]],
+                                engine.colors.blue + '22', engine.colors.blue, 1.5
+                            );
+
+                            // Draw transformed parallelogram
+                            var p0 = [0, 0];
+                            var p1 = [a, c];
+                            var p2 = [a + b, c + d];
+                            var p3 = [b, d];
+                            engine.drawPolygon(
+                                [p0, p1, p2, p3],
+                                engine.colors.orange + '33', engine.colors.orange, 2
+                            );
+
+                            // Show transformed grid lines
+                            if (showGrid) {
+                                var N = 5;
+                                for (var i = 0; i <= N; i++) {
+                                    var t = i / N;
+                                    // Horizontal lines: (s, t) -> T*(s, t)
+                                    var x0 = t * b, y0 = t * d;
+                                    var x1 = a + t * b, y1 = c + t * d;
+                                    engine.drawSegment(x0, y0, x1, y1, engine.colors.orange + '44', 0.5);
+                                    // Vertical lines: (t, s) -> T*(t, s)
+                                    x0 = t * a; y0 = t * c;
+                                    x1 = t * a + b; y1 = t * c + d;
+                                    engine.drawSegment(x0, y0, x1, y1, engine.colors.orange + '44', 0.5);
+                                }
+                            }
+
+                            // Vectors for columns
+                            engine.drawVector(0, 0, a, c, engine.colors.teal, 'Te1', 2);
+                            engine.drawVector(0, 0, b, d, engine.colors.purple, 'Te2', 2);
+
+                            // Info
+                            engine.screenText('T = [' + a.toFixed(1) + ', ' + b.toFixed(1) + '; ' + c.toFixed(1) + ', ' + d.toFixed(1) + ']', engine.width / 2, 20, engine.colors.white, 13, 'center', 'top');
+                            engine.screenText('det(T) = ' + det.toFixed(3), engine.width / 2, 40, engine.colors.yellow, 13, 'center', 'top');
+                            engine.screenText('|det(T)| = ' + Math.abs(det).toFixed(3) + '  =  area ratio', engine.width / 2, 60, engine.colors.orange, 12, 'center', 'top');
+                            engine.screenText('Blue unit square area = 1', 12, engine.height - 30, engine.colors.blue, 11, 'left', 'bottom');
+                            engine.screenText('Orange parallelogram area = ' + Math.abs(det).toFixed(3), 12, engine.height - 12, engine.colors.orange, 11, 'left', 'bottom');
+                        }
+
+                        engine.animate(function() { draw(); });
+                        return engine;
+                    }
+                }
+            ],
+            exercises: [
+                {
+                    question: 'Verify Theorem 15.2.1 directly for the shear transformation \\(T(x_1, x_2) = (x_1 + cx_2, x_2)\\) applied to the rectangle \\(R = [0,1] \\times [0,1]\\).',
+                    hint: 'Compute \\(T(R)\\) explicitly (it is a parallelogram) and find its area using the base-height formula. Compare with \\(|\\det T| \\cdot m_2(R)\\).',
+                    solution: 'We have \\(T(R) = \\{(x_1 + cx_2, x_2) : 0 \\le x_1 \\le 1, 0 \\le x_2 \\le 1\\}\\). This is the parallelogram with vertices \\((0,0), (1,0), (1+c, 1), (c, 1)\\). Its area is base \\(\\times\\) height \\(= 1 \\times 1 = 1\\). Meanwhile, \\(\\det T = 1 \\cdot 1 - c \\cdot 0 = 1\\), so \\(|\\det T| \\cdot m_2(R) = 1 \\cdot 1 = 1\\). The formula checks out.'
+                },
+                {
+                    question: 'Let \\(T: \\mathbb{R}^3 \\to \\mathbb{R}^3\\) be defined by \\(T(x) = 2x\\). Compute \\(m_3(T(B))\\) where \\(B\\) is the unit ball in \\(\\mathbb{R}^3\\).',
+                    hint: 'Use \\(m_3(T(E)) = |\\det T| \\cdot m_3(E)\\) with \\(T = 2I_3\\).',
+                    solution: 'The matrix of \\(T\\) is \\(2I_3\\), so \\(\\det T = 2^3 = 8\\). The volume of the unit ball in \\(\\mathbb{R}^3\\) is \\(m_3(B) = \\frac{4\\pi}{3}\\). Therefore \\(m_3(T(B)) = 8 \\cdot \\frac{4\\pi}{3} = \\frac{32\\pi}{3}\\). One can verify this independently: \\(T(B)\\) is the ball of radius 2, which has volume \\(\\frac{4\\pi}{3} \\cdot 2^3 = \\frac{32\\pi}{3}\\).'
+                },
+                {
+                    question: 'Prove that if \\(T\\) is an orthogonal matrix, then \\(m_n(T(E)) = m_n(E)\\) for every measurable set \\(E\\). Deduce that the Lebesgue measure of the unit ball depends only on the dimension \\(n\\).',
+                    hint: 'For orthogonal \\(T\\), \\(\\det T = \\pm 1\\). The unit ball is invariant under orthogonal transformations.',
+                    solution: 'If \\(T\\) is orthogonal, then \\(T^\\top T = I\\), so \\((\\det T)^2 = \\det(T^\\top T) = 1\\), giving \\(|\\det T| = 1\\). By Theorem 15.2.1, \\(m_n(T(E)) = |\\det T| \\cdot m_n(E) = m_n(E)\\). <br><br>For the unit ball: the condition \\(\\|x\\| \\le 1\\) is invariant under orthogonal transformations (\\(\\|Tx\\| = \\|x\\|\\)). Since Lebesgue measure is also invariant under translations, the measure of the unit ball \\(B_n = \\{x \\in \\mathbb{R}^n : \\|x\\| \\le 1\\}\\) does not change under any isometry. In particular, it depends only on the dimension \\(n\\).'
+                }
+            ]
+        },
+
+        // ========== SECTION 3: The Change of Variables Formula ==========
+        {
+            id: 'ch15-sec03',
+            title: 'The Change of Variables Formula',
+            content: `
+
+<p class="section-bridge"><em>The change of variables formula extends the linear result to smooth, nonlinear transformations. Locally, a diffeomorphism is well-approximated by its derivative (a linear map), and the Jacobian determinant captures the local volume distortion.</em></p>
+
+<p class="section-roadmap"><strong>Section goal:</strong> State and prove the change of variables formula for diffeomorphisms, interpret the Jacobian as a local volume scaling factor, and apply it to standard transformations.</p>
+
+<h2>15.3 The Change of Variables Formula</h2>
+
+<p>The linear change of variables (Theorem 15.2.1) extends to nonlinear diffeomorphisms. This is the multivariable analogue of the substitution rule \\(\\int f(g(x)) g'(x)\\, dx = \\int f(u)\\, du\\) from calculus, and it is one of the most powerful tools in analysis.</p>
+
+<h3>Statement of the Theorem</h3>
+
+<div class="env-block definition">
+<strong>Definition 15.3.1 (\\(C^1\\)-Diffeomorphism).</strong> Let \\(U, V \\subseteq \\mathbb{R}^n\\) be open sets. A map \\(\\phi: U \\to V\\) is a <em>\\(C^1\\)-diffeomorphism</em> if \\(\\phi\\) is bijective, \\(\\phi \\in C^1(U)\\), and \\(\\phi^{-1} \\in C^1(V)\\). By the inverse function theorem, \\(\\phi\\) is a \\(C^1\\)-diffeomorphism if and only if \\(\\phi\\) is a \\(C^1\\) bijection with \\(\\det D\\phi(x) \\neq 0\\) for all \\(x \\in U\\).
+</div>
+
+<div class="env-block definition">
+<strong>Definition 15.3.2 (Jacobian).</strong> For a differentiable map \\(\\phi: U \\to \\mathbb{R}^n\\), the <em>Jacobian matrix</em> at \\(x\\) is the \\(n \\times n\\) matrix
+\\[
+D\\phi(x) = \\left( \\frac{\\partial \\phi_i}{\\partial x_j}(x) \\right)_{1 \\le i,j \\le n},
+\\]
+and the <em>Jacobian determinant</em> (or simply the <em>Jacobian</em>) is \\(J_\\phi(x) = \\det D\\phi(x)\\).
+</div>
+
+<div class="env-block theorem">
+<strong>Theorem 15.3.3 (Change of Variables).</strong> Let \\(\\phi: U \\to V\\) be a \\(C^1\\)-diffeomorphism between open sets \\(U, V \\subseteq \\mathbb{R}^n\\). Then:
+<ol>
+<li>For every measurable set \\(E \\subseteq U\\),
+\\[
+m_n(\\phi(E)) = \\int_E |J_\\phi(x)|\\, dm_n(x).
+\\]</li>
+<li>For every measurable function \\(f: V \\to [0, \\infty]\\) (or \\(f \\in L^1(V)\\)),
+\\[
+\\int_V f(y)\\, dm_n(y) = \\int_U f(\\phi(x))\\, |J_\\phi(x)|\\, dm_n(x).
+\\]</li>
+</ol>
+</div>
+
+<div class="viz-placeholder" data-viz="viz-jacobian-stretching"></div>
+
+<h3>Proof Outline</h3>
+
+<div class="env-block proof">
+<strong>Proof (outline of Theorem 15.3.3).</strong>
+
+<p><strong>Step 1: Local linear approximation.</strong> Near each point \\(x_0 \\in U\\), the map \\(\\phi\\) is well approximated by its linearization:
+\\[
+\\phi(x) \\approx \\phi(x_0) + D\\phi(x_0)(x - x_0).
+\\]
+For a small cube \\(Q\\) centered at \\(x_0\\), the linear theorem gives
+\\[
+m_n(\\phi(Q)) \\approx |J_\\phi(x_0)| \\cdot m_n(Q).
+\\]</p>
+
+<p><strong>Step 2: Covering argument.</strong> Partition \\(U\\) into small cubes \\(\\{Q_j\\}\\). On each cube, the approximation in Step 1 holds with controlled error. Summing:
+\\[
+m_n(\\phi(E)) \\approx \\sum_j |J_\\phi(x_j)| \\cdot m_n(Q_j \\cap E) \\to \\int_E |J_\\phi(x)|\\, dm_n(x).
+\\]</p>
+
+<p><strong>Step 3: Rigorous estimates.</strong> The uniform continuity of \\(D\\phi\\) on compact subsets of \\(U\\) provides the error bounds needed to pass from the approximation to the exact formula. One shows:
+<ul>
+<li><em>Upper bound:</em> \\(m_n(\\phi(E)) \\le \\int_E |J_\\phi(x)|\\, dm_n + \\epsilon\\) by covering \\(E\\) with cubes on which the linear approximation overshoots by at most a factor \\((1+\\epsilon)\\).</li>
+<li><em>Lower bound:</em> Similarly using inner covers.</li>
+</ul>
+Sending \\(\\epsilon \\to 0\\) yields the formula for measurable sets. The integral formula follows by applying part (1) to the level sets of \\(f\\) (or by approximating \\(f\\) by simple functions). \\(\\square\\)</p>
+</div>
+
+<div class="env-block remark">
+<strong>Remark 15.3.4.</strong> The diffeomorphism hypothesis can be weakened. If \\(\\phi: U \\to \\mathbb{R}^n\\) is merely \\(C^1\\) (not necessarily injective) and \\(E\\) is a measurable subset of \\(U\\), then
+\\[
+\\int_E |J_\\phi(x)|\\, dm_n(x) = \\int_{\\mathbb{R}^n} \\#(\\phi^{-1}(y) \\cap E)\\, dm_n(y),
+\\]
+where \\(\\#(\\phi^{-1}(y) \\cap E)\\) counts the number of preimages in \\(E\\). This is the <em>area formula</em> (a special case of the coarea formula).
+</div>
+
+<div class="env-block example">
+<strong>Example 15.3.5.</strong> Let \\(\\phi: (0,\\infty) \\times (0, 2\\pi) \\to \\mathbb{R}^2 \\setminus \\{(x,0): x \\ge 0\\}\\) be the polar coordinate map \\(\\phi(r, \\theta) = (r\\cos\\theta, r\\sin\\theta)\\). Then
+\\[
+J_\\phi(r,\\theta) = \\det \\begin{pmatrix} \\cos\\theta & -r\\sin\\theta \\\\ \\sin\\theta & r\\cos\\theta \\end{pmatrix} = r.
+\\]
+For a measurable function \\(f\\) on \\(\\mathbb{R}^2\\),
+\\[
+\\int_{\\mathbb{R}^2} f(x,y)\\, dx\\, dy = \\int_0^\\infty \\int_0^{2\\pi} f(r\\cos\\theta, r\\sin\\theta)\\, r\\, d\\theta\\, dr.
+\\]
+</div>
+`,
+            visualizations: [
+                {
+                    id: 'viz-jacobian-stretching',
+                    title: 'Jacobian as Local Area Distortion',
+                    setup(body, controls) {
+                        var engine = new VizEngine(body, { scale: 45 });
+                        var ctx = engine.ctx;
+
+                        var mapType = 'polar';
+                        VizEngine.createButton(controls, 'Polar Map', function() { mapType = 'polar'; });
+                        VizEngine.createButton(controls, 'Swirl Map', function() { mapType = 'swirl'; });
+                        VizEngine.createButton(controls, 'Squeeze Map', function() { mapType = 'squeeze'; });
+
+                        function applyMap(x, y) {
+                            if (mapType === 'polar') {
+                                // Treat (x,y) as (r, theta) with r = sqrt(x^2+y^2)
+                                // Use a warping map: (x,y) -> (x + 0.2*x*y, y + 0.1*x^2)
+                                return [x + 0.15 * x * y, y + 0.1 * x * x];
+                            } else if (mapType === 'swirl') {
+                                var r = Math.sqrt(x * x + y * y);
+                                var th = Math.atan2(y, x) + 0.3 * r;
+                                return [r * Math.cos(th), r * Math.sin(th)];
+                            } else {
+                                // squeeze: (x, y) -> (x*exp(y/4), y*exp(-x/4))
+                                return [x * Math.exp(y / 4), y * Math.exp(-x / 4)];
+                            }
+                        }
+
+                        function jacobianDet(x, y) {
+                            var h = 0.001;
+                            var fx = applyMap(x, y);
+                            var fxh = applyMap(x + h, y);
+                            var fyh = applyMap(x, y + h);
+                            var dfdx0 = (fxh[0] - fx[0]) / h;
+                            var dfdx1 = (fxh[1] - fx[1]) / h;
+                            var dfdy0 = (fyh[0] - fx[0]) / h;
+                            var dfdy1 = (fyh[1] - fx[1]) / h;
+                            return Math.abs(dfdx0 * dfdy1 - dfdy0 * dfdx1);
+                        }
+
+                        function draw() {
+                            engine.clear();
+                            engine.drawGrid();
+                            engine.drawAxes();
+
+                            // Draw a grid of small squares and their images
+                            var N = 12;
+                            var range = 3;
+                            var step = 2 * range / N;
+
+                            for (var i = 0; i < N; i++) {
+                                for (var j = 0; j < N; j++) {
+                                    var cx = -range + (i + 0.5) * step;
+                                    var cy = -range + (j + 0.5) * step;
+
+                                    // Map corners of the small square
+                                    var hs = step / 2;
+                                    var corners = [
+                                        [cx - hs, cy - hs], [cx + hs, cy - hs],
+                                        [cx + hs, cy + hs], [cx - hs, cy + hs]
+                                    ];
+                                    var mapped = corners.map(function(p) { return applyMap(p[0], p[1]); });
+
+                                    // Color by Jacobian determinant
+                                    var jac = jacobianDet(cx, cy);
+                                    var intensity = Math.min(jac / 2, 1);
+                                    var r = Math.round(88 + 167 * intensity);
+                                    var g = Math.round(166 - 80 * intensity);
+                                    var b_col = Math.round(255 - 100 * intensity);
+                                    var col = 'rgb(' + r + ',' + g + ',' + b_col + ')';
+
+                                    engine.drawPolygon(mapped, col + '44', col, 0.8);
+                                }
+                            }
+
+                            engine.screenText('Map: ' + mapType, 12, 20, engine.colors.white, 14, 'left', 'top');
+                            engine.screenText('Color intensity = |det J(x)|', 12, 40, engine.colors.text, 12, 'left', 'top');
+                            engine.screenText('Brighter = more stretching', 12, 58, engine.colors.text, 11, 'left', 'top');
+                        }
+
+                        engine.animate(function() { draw(); });
+                        return engine;
+                    }
+                }
+            ],
+            exercises: [
+                {
+                    question: 'Compute the Jacobian determinant for the map \\(\\phi(u,v) = (u^2 - v^2, 2uv)\\) (the squaring map \\(z \\mapsto z^2\\) in complex coordinates). Where is \\(\\phi\\) a local diffeomorphism?',
+                    hint: 'Compute the partial derivatives and assemble the Jacobian matrix. \\(\\phi\\) is a local diffeomorphism where the Jacobian is nonzero.',
+                    solution: 'We have \\(\\phi_1 = u^2 - v^2\\) and \\(\\phi_2 = 2uv\\). The Jacobian matrix is \\(D\\phi = \\begin{pmatrix} 2u & -2v \\\\ 2v & 2u \\end{pmatrix}\\). The determinant is \\(J_\\phi = 4u^2 + 4v^2 = 4(u^2 + v^2)\\). This vanishes only at the origin \\((u,v) = (0,0)\\), so \\(\\phi\\) is a local diffeomorphism on \\(\\mathbb{R}^2 \\setminus \\{0\\}\\). Note that \\(|J_\\phi| = 4|z|^2\\) where \\(z = u + iv\\), which is consistent with \\(|\\frac{d}{dz}(z^2)|^2 = |2z|^2 = 4|z|^2\\).'
+                },
+                {
+                    question: 'Use the change of variables formula to compute \\(\\int \\int_D e^{(x-y)/(x+y)}\\, dx\\, dy\\) where \\(D = \\{(x,y) : x \\ge 0, y \\ge 0, x + y \\le 1\\}\\).',
+                    hint: 'Use the substitution \\(u = x - y\\), \\(v = x + y\\). Find the Jacobian and the new domain.',
+                    solution: 'Let \\(u = x - y\\), \\(v = x + y\\), so \\(x = (u+v)/2\\), \\(y = (v-u)/2\\). The Jacobian of \\((x,y) \\to (u,v)\\) is \\(|\\partial(x,y)/\\partial(u,v)| = |1/2 \\cdot 1/2 - (-1/2)(1/2)| = 1/2\\). The domain \\(D\\) maps to \\(\\{(u,v) : 0 \\le v \\le 1, -v \\le u \\le v\\}\\). The integral becomes \\[\\int_0^1 \\int_{-v}^{v} e^{u/v} \\cdot \\frac{1}{2}\\, du\\, dv = \\frac{1}{2} \\int_0^1 v \\left[e^{u/v}\\right]_{-v}^{v} dv = \\frac{1}{2} \\int_0^1 v(e - e^{-1})\\, dv = \\frac{e - e^{-1}}{2} \\cdot \\frac{1}{2} = \\frac{e - e^{-1}}{4} = \\frac{\\sinh 1}{2}.\\]'
+                },
+                {
+                    question: 'Let \\(\\phi: \\mathbb{R}^n \\to \\mathbb{R}^n\\) be a \\(C^1\\) map (not necessarily injective). State and prove the inequality \\(m_n(\\phi(E)) \\le \\int_E |J_\\phi|\\, dm_n\\).',
+                    hint: 'Use the area formula. Since \\(\\#(\\phi^{-1}(y) \\cap E) \\ge 1\\) on \\(\\phi(E)\\), the integral on the right counts with multiplicity.',
+                    solution: 'By the area formula (Remark 15.3.4), \\(\\int_E |J_\\phi|\\, dm_n = \\int_{\\mathbb{R}^n} \\#(\\phi^{-1}(y) \\cap E)\\, dm_n(y)\\). For \\(y \\in \\phi(E)\\), there is at least one \\(x \\in E\\) with \\(\\phi(x) = y\\), so \\(\\#(\\phi^{-1}(y) \\cap E) \\ge 1\\). Therefore \\(\\int_E |J_\\phi|\\, dm_n \\ge \\int_{\\phi(E)} 1\\, dm_n = m_n(\\phi(E))\\). Equality holds if and only if \\(\\phi\\) is injective on \\(E\\) (a.e.).'
+                }
+            ]
+        },
+
+        // ========== SECTION 4: Polar & Spherical Coordinates ==========
+        {
+            id: 'ch15-sec04',
+            title: 'Polar & Spherical Coordinates',
+            content: `
+
+<p class="section-bridge"><em>Polar coordinates in \\(\\mathbb{R}^2\\), cylindrical and spherical coordinates in \\(\\mathbb{R}^3\\), and their higher-dimensional analogues are the most common applications of the change of variables formula. These coordinate systems exploit symmetry to simplify integrals.</em></p>
+
+<p class="section-roadmap"><strong>Section goal:</strong> Derive the measure-theoretic formulas for polar and spherical coordinates, compute the Jacobian in each case, and express the surface area of the unit sphere \\(S^{n-1}\\) and the volume of the unit ball \\(B^n\\).</p>
+
+<h2>15.4 Polar and Spherical Coordinates</h2>
+
+<p>The change of variables formula becomes especially powerful when combined with coordinate systems adapted to the symmetry of the problem. We develop polar coordinates in \\(\\mathbb{R}^2\\), spherical coordinates in \\(\\mathbb{R}^3\\), and their generalization to \\(\\mathbb{R}^n\\).</p>
+
+<h3>Polar Coordinates in \\(\\mathbb{R}^2\\)</h3>
+
+<div class="env-block theorem">
+<strong>Theorem 15.4.1 (Polar Coordinates).</strong> Define \\(\\phi: (0,\\infty) \\times (0, 2\\pi) \\to \\mathbb{R}^2\\) by
+\\[
+\\phi(r, \\theta) = (r \\cos \\theta,\\, r \\sin \\theta).
+\\]
+Then \\(\\phi\\) is a \\(C^\\infty\\)-diffeomorphism onto \\(\\mathbb{R}^2 \\setminus \\{(x,0) : x \\ge 0\\}\\), with Jacobian \\(J_\\phi = r\\). For any integrable function \\(f\\) on \\(\\mathbb{R}^2\\),
+\\[
+\\int_{\\mathbb{R}^2} f(x, y)\\, dx\\, dy = \\int_0^\\infty \\int_0^{2\\pi} f(r\\cos\\theta,\\, r\\sin\\theta)\\, r\\, d\\theta\\, dr.
+\\]
+</div>
+
+<div class="env-block proof">
+<strong>Proof.</strong> The Jacobian matrix is
+\\[
+D\\phi = \\begin{pmatrix} \\cos\\theta & -r\\sin\\theta \\\\ \\sin\\theta & r\\cos\\theta \\end{pmatrix},
+\\]
+so \\(J_\\phi = r\\cos^2\\theta + r\\sin^2\\theta = r > 0\\) on the domain. The inverse is \\(\\phi^{-1}(x,y) = (\\sqrt{x^2+y^2},\\, \\arctan(y/x))\\) (with appropriate branch). The excluded ray \\(\\{(x,0): x \\ge 0\\}\\) has \\(m_2\\)-measure zero, so it does not affect the integral. The formula follows from Theorem 15.3.3. \\(\\square\\)
+</div>
+
+<div class="viz-placeholder" data-viz="viz-polar-coordinates"></div>
+
+<h3>Spherical Coordinates in \\(\\mathbb{R}^3\\)</h3>
+
+<div class="env-block theorem">
+<strong>Theorem 15.4.2 (Spherical Coordinates).</strong> Define \\(\\Phi: (0,\\infty) \\times (0,\\pi) \\times (0,2\\pi) \\to \\mathbb{R}^3\\) by
+\\[
+\\Phi(r, \\varphi, \\theta) = (r\\sin\\varphi\\cos\\theta,\\, r\\sin\\varphi\\sin\\theta,\\, r\\cos\\varphi).
+\\]
+Then \\(J_\\Phi = r^2 \\sin\\varphi\\) and for integrable \\(f\\) on \\(\\mathbb{R}^3\\),
+\\[
+\\int_{\\mathbb{R}^3} f\\, dm_3 = \\int_0^\\infty \\int_0^\\pi \\int_0^{2\\pi} f(\\Phi(r,\\varphi,\\theta))\\, r^2 \\sin\\varphi\\, d\\theta\\, d\\varphi\\, dr.
+\\]
+</div>
+
+<div class="env-block proof">
+<strong>Proof.</strong> The Jacobian matrix is
+\\[
+D\\Phi = \\begin{pmatrix}
+\\sin\\varphi\\cos\\theta & r\\cos\\varphi\\cos\\theta & -r\\sin\\varphi\\sin\\theta \\\\
+\\sin\\varphi\\sin\\theta & r\\cos\\varphi\\sin\\theta & r\\sin\\varphi\\cos\\theta \\\\
+\\cos\\varphi & -r\\sin\\varphi & 0
+\\end{pmatrix}.
+\\]
+Expanding the determinant along the third row:
+\\[
+J_\\Phi = \\cos\\varphi \\cdot r^2\\sin\\varphi\\cos\\varphi(\\cos^2\\theta + \\sin^2\\theta) + r\\sin\\varphi \\cdot r\\sin\\varphi(\\sin^2\\theta\\sin\\varphi + \\cos^2\\theta\\sin\\varphi) \\cdots
+\\]
+After simplification, \\(J_\\Phi = r^2 \\sin\\varphi\\). Since \\(r > 0\\) and \\(\\sin\\varphi > 0\\) for \\(\\varphi \\in (0,\\pi)\\), the Jacobian is positive and \\(\\Phi\\) is a local diffeomorphism. \\(\\square\\)
+</div>
+
+<h3>General \\(n\\)-Dimensional Spherical Coordinates</h3>
+
+<div class="env-block theorem">
+<strong>Theorem 15.4.3 (Spherical Coordinates in \\(\\mathbb{R}^n\\)).</strong> Define the map \\(\\Phi_n: (0,\\infty) \\times (0,\\pi)^{n-2} \\times (0, 2\\pi) \\to \\mathbb{R}^n\\) by
+\\[
+\\begin{cases}
+x_1 = r \\cos\\varphi_1 \\\\
+x_2 = r \\sin\\varphi_1 \\cos\\varphi_2 \\\\
+x_3 = r \\sin\\varphi_1 \\sin\\varphi_2 \\cos\\varphi_3 \\\\
+\\vdots \\\\
+x_{n-1} = r \\sin\\varphi_1 \\cdots \\sin\\varphi_{n-2} \\cos\\theta \\\\
+x_n = r \\sin\\varphi_1 \\cdots \\sin\\varphi_{n-2} \\sin\\theta
+\\end{cases}
+\\]
+Then the Jacobian determinant is
+\\[
+J_{\\Phi_n} = r^{n-1} \\sin^{n-2}\\varphi_1 \\sin^{n-3}\\varphi_2 \\cdots \\sin\\varphi_{n-2}.
+\\]
+The volume element in \\(n\\)-dimensional spherical coordinates is
+\\[
+dm_n = r^{n-1} \\prod_{k=1}^{n-2} \\sin^{n-1-k}\\varphi_k \\; dr\\, d\\varphi_1 \\cdots d\\varphi_{n-2}\\, d\\theta.
+\\]
+</div>
+
+<div class="env-block remark">
+<strong>Remark 15.4.4.</strong> The formula for the Jacobian can be proved by induction on \\(n\\). The key insight is that the transition from \\(\\mathbb{R}^n\\) to \\(\\mathbb{R}^{n+1}\\) spherical coordinates introduces one additional angle, and the Jacobian picks up an extra factor of \\(r \\sin^{n-1}\\varphi_1\\) (after reindexing).
+</div>
+`,
+            visualizations: [
+                {
+                    id: 'viz-polar-coordinates',
+                    title: 'Polar Coordinate Transformation',
+                    setup(body, controls) {
+                        var engine = new VizEngine(body, { scale: 50 });
+                        var ctx = engine.ctx;
+
+                        var rMax = 3;
+                        var thetaMax = 2 * Math.PI;
+                        var showRGrid = true;
+                        var showThetaGrid = true;
+                        var highlightR = 1.5;
+                        var highlightTheta = Math.PI / 3;
+
+                        VizEngine.createSlider(controls, 'r', 0.2, 3, highlightR, 0.1, function(v) { highlightR = v; });
+                        VizEngine.createSlider(controls, 'theta', 0, 6.28, highlightTheta, 0.05, function(v) { highlightTheta = v; });
+
+                        function draw() {
+                            engine.clear();
+                            engine.drawGrid();
+                            engine.drawAxes();
+
+                            // Draw polar grid: concentric circles
+                            if (showRGrid) {
+                                for (var r = 0.5; r <= rMax; r += 0.5) {
+                                    engine.drawCircle(0, 0, r, null, engine.colors.grid, 0.5);
+                                }
+                            }
+
+                            // Draw polar grid: radial lines
+                            if (showThetaGrid) {
+                                for (var k = 0; k < 12; k++) {
+                                    var th = k * Math.PI / 6;
+                                    var ex = rMax * Math.cos(th);
+                                    var ey = rMax * Math.sin(th);
+                                    engine.drawSegment(0, 0, ex, ey, engine.colors.grid, 0.5);
+                                }
+                            }
+
+                            // Highlight a small polar rectangle
+                            var dr = 0.3;
+                            var dth = Math.PI / 8;
+                            var r1 = highlightR;
+                            var r2 = highlightR + dr;
+                            var th1 = highlightTheta;
+                            var th2 = highlightTheta + dth;
+
+                            // Draw the polar rectangle patch
+                            ctx.beginPath();
+                            var steps = 30;
+                            for (var i = 0; i <= steps; i++) {
+                                var th = th1 + (th2 - th1) * i / steps;
+                                var pt = engine.toScreen(r1 * Math.cos(th), r1 * Math.sin(th));
+                                if (i === 0) ctx.moveTo(pt[0], pt[1]);
+                                else ctx.lineTo(pt[0], pt[1]);
+                            }
+                            for (var i = 0; i <= steps; i++) {
+                                var th = th2 - (th2 - th1) * i / steps;
+                                var pt = engine.toScreen(r2 * Math.cos(th), r2 * Math.sin(th));
+                                ctx.lineTo(pt[0], pt[1]);
+                            }
+                            ctx.closePath();
+                            ctx.fillStyle = engine.colors.orange + '55';
+                            ctx.fill();
+                            ctx.strokeStyle = engine.colors.orange;
+                            ctx.lineWidth = 2;
+                            ctx.stroke();
+
+                            // Draw the point (r, theta)
+                            var px = highlightR * Math.cos(highlightTheta);
+                            var py = highlightR * Math.sin(highlightTheta);
+                            engine.drawPoint(px, py, engine.colors.yellow, null, 5);
+
+                            // Draw r line
+                            engine.drawSegment(0, 0, px, py, engine.colors.yellow, 1.5, true);
+
+                            // Draw angle arc
+                            var arcR = Math.min(highlightR * 0.4, 1.2);
+                            ctx.beginPath();
+                            var sPt = engine.toScreen(0, 0);
+                            ctx.arc(sPt[0], sPt[1], arcR * engine.scale, -highlightTheta, 0);
+                            ctx.strokeStyle = engine.colors.green;
+                            ctx.lineWidth = 1.5;
+                            ctx.stroke();
+
+                            // Area of polar patch
+                            var area = highlightR * dr * dth;
+
+                            // Info
+                            engine.screenText('r = ' + highlightR.toFixed(2) + ', theta = ' + highlightTheta.toFixed(2), 12, 20, engine.colors.white, 13, 'left', 'top');
+                            engine.screenText('(x, y) = (' + px.toFixed(2) + ', ' + py.toFixed(2) + ')', 12, 40, engine.colors.yellow, 12, 'left', 'top');
+                            engine.screenText('Patch area ~ r * dr * dtheta = ' + area.toFixed(4), 12, 58, engine.colors.orange, 12, 'left', 'top');
+                            engine.screenText('Jacobian |J| = r = ' + highlightR.toFixed(2), 12, 76, engine.colors.teal, 12, 'left', 'top');
+                        }
+
+                        engine.animate(function() { draw(); });
+                        return engine;
+                    }
+                }
+            ],
+            exercises: [
+                {
+                    question: 'Using polar coordinates, compute the area of the region \\(D = \\{(x,y) : x^2 + y^2 \\le R^2,\\; y \\ge 0\\}\\) (the upper half-disk of radius \\(R\\)).',
+                    hint: 'In polar coordinates, \\(D\\) corresponds to \\(0 \\le r \\le R\\), \\(0 \\le \\theta \\le \\pi\\).',
+                    solution: 'In polar coordinates, \\(D = \\{(r,\\theta) : 0 \\le r \\le R, 0 \\le \\theta \\le \\pi\\}\\). The area is \\[m_2(D) = \\int_0^R \\int_0^\\pi r\\, d\\theta\\, dr = \\int_0^R \\pi r\\, dr = \\pi \\cdot \\frac{R^2}{2} = \\frac{\\pi R^2}{2}.\\] This is indeed half the area of the full disk.'
+                },
+                {
+                    question: 'Verify the spherical coordinate Jacobian \\(J_\\Phi = r^2 \\sin\\varphi\\) by directly computing the \\(3 \\times 3\\) determinant.',
+                    hint: 'Expand the determinant along the third row of the Jacobian matrix in Theorem 15.4.2.',
+                    solution: 'The Jacobian matrix is \\(D\\Phi = \\begin{pmatrix} \\sin\\varphi\\cos\\theta & r\\cos\\varphi\\cos\\theta & -r\\sin\\varphi\\sin\\theta \\\\ \\sin\\varphi\\sin\\theta & r\\cos\\varphi\\sin\\theta & r\\sin\\varphi\\cos\\theta \\\\ \\cos\\varphi & -r\\sin\\varphi & 0 \\end{pmatrix}\\). Expanding along the third row: \\[J = \\cos\\varphi(r^2\\cos\\varphi\\sin\\varphi\\cos^2\\theta + r^2\\sin\\varphi\\cos\\varphi\\sin^2\\theta) + r\\sin\\varphi(r\\sin^2\\varphi\\cos^2\\theta + r\\sin^2\\varphi\\sin^2\\theta)\\] \\[= r^2\\cos^2\\varphi\\sin\\varphi + r^2\\sin^3\\varphi = r^2\\sin\\varphi(\\cos^2\\varphi + \\sin^2\\varphi) = r^2\\sin\\varphi.\\]'
+                },
+                {
+                    question: 'Compute the volume of the region \\(E = \\{(x,y,z) \\in \\mathbb{R}^3 : x^2 + y^2 \\le z \\le 1\\}\\) (the region under the plane \\(z=1\\) and above the paraboloid \\(z = x^2 + y^2\\)).',
+                    hint: 'Use cylindrical coordinates \\((r, \\theta, z)\\). The region becomes \\(0 \\le r \\le 1\\), \\(0 \\le \\theta \\le 2\\pi\\), \\(r^2 \\le z \\le 1\\).',
+                    solution: 'In cylindrical coordinates \\((x,y,z) = (r\\cos\\theta, r\\sin\\theta, z)\\), the Jacobian is \\(r\\). The constraint \\(x^2 + y^2 \\le z\\) becomes \\(r^2 \\le z\\), and \\(z \\le 1\\) forces \\(r \\le 1\\). The volume is \\[\\int_0^{2\\pi} \\int_0^1 \\int_{r^2}^1 r\\, dz\\, dr\\, d\\theta = 2\\pi \\int_0^1 r(1 - r^2)\\, dr = 2\\pi \\left[\\frac{r^2}{2} - \\frac{r^4}{4}\\right]_0^1 = 2\\pi \\cdot \\frac{1}{4} = \\frac{\\pi}{2}.\\]'
+                },
+                {
+                    question: 'Write down the volume element for \\(\\mathbb{R}^4\\) in spherical coordinates \\((r, \\varphi_1, \\varphi_2, \\theta)\\) and verify the Jacobian formula from Theorem 15.4.3.',
+                    hint: 'For \\(n=4\\), the coordinates are \\(x_1 = r\\cos\\varphi_1\\), \\(x_2 = r\\sin\\varphi_1\\cos\\varphi_2\\), \\(x_3 = r\\sin\\varphi_1\\sin\\varphi_2\\cos\\theta\\), \\(x_4 = r\\sin\\varphi_1\\sin\\varphi_2\\sin\\theta\\).',
+                    solution: 'By Theorem 15.4.3 with \\(n=4\\), the Jacobian is \\(J = r^3 \\sin^2\\varphi_1 \\sin\\varphi_2\\). The volume element is \\(dm_4 = r^3 \\sin^2\\varphi_1 \\sin\\varphi_2\\, dr\\, d\\varphi_1\\, d\\varphi_2\\, d\\theta\\), where \\(r \\in (0,\\infty)\\), \\(\\varphi_1 \\in (0,\\pi)\\), \\(\\varphi_2 \\in (0,\\pi)\\), \\(\\theta \\in (0,2\\pi)\\). To verify: computing the \\(4 \\times 4\\) determinant directly is tedious but yields the same result. Alternatively, note the pattern: the \\(n\\)-dimensional Jacobian is \\(r^{n-1} \\prod_{k=1}^{n-2} \\sin^{n-1-k}\\varphi_k\\). For \\(n=4\\): \\(r^3 \\cdot \\sin^2\\varphi_1 \\cdot \\sin^1\\varphi_2 = r^3 \\sin^2\\varphi_1 \\sin\\varphi_2\\).'
+                }
+            ]
+        },
+
+        // ========== SECTION 5: Applications ==========
+        {
+            id: 'ch15-sec05',
+            title: 'Applications',
+            content: `
+
+<p class="section-bridge"><em>With the full toolkit of higher-dimensional Lebesgue measure at our disposal, we can now tackle a range of applications: volumes of \\(n\\)-balls, the Gaussian integral in \\(\\mathbb{R}^n\\), and the surprising phenomenon that the volume of the unit ball decreases to zero as \\(n \\to \\infty\\).</em></p>
+
+<p class="section-roadmap"><strong>Section goal:</strong> Compute the volume of the \\(n\\)-ball and the surface area of the \\((n-1)\\)-sphere using the Gamma function, evaluate multi-dimensional Gaussian integrals, and discuss the "curse of dimensionality."</p>
+
+<h2>15.5 Applications</h2>
+
+<p>We apply the change of variables formula to compute several classical quantities: the volume of the \\(n\\)-dimensional ball, the Gaussian integral in multiple dimensions, and the surface area of spheres.</p>
+
+<h3>Volume of the \\(n\\)-Ball</h3>
+
+<div class="env-block definition">
+<strong>Definition 15.5.1.</strong> The <em>unit ball</em> in \\(\\mathbb{R}^n\\) is \\(B_n = \\{x \\in \\mathbb{R}^n : \\|x\\| \\le 1\\}\\), and we write \\(\\omega_n = m_n(B_n)\\) for its volume.
+</div>
+
+<div class="env-block theorem">
+<strong>Theorem 15.5.2 (Volume of the \\(n\\)-Ball).</strong> The volume of the unit ball in \\(\\mathbb{R}^n\\) is
+\\[
+\\omega_n = \\frac{\\pi^{n/2}}{\\Gamma(n/2 + 1)},
+\\]
+where \\(\\Gamma\\) is the gamma function. Explicitly:
+<ul>
+<li>\\(\\omega_1 = 2\\) (diameter of the interval \\([-1,1]\\))</li>
+<li>\\(\\omega_2 = \\pi\\) (area of the unit disk)</li>
+<li>\\(\\omega_3 = \\frac{4\\pi}{3}\\) (volume of the unit sphere)</li>
+<li>\\(\\omega_4 = \\frac{\\pi^2}{2}\\)</li>
+<li>\\(\\omega_5 = \\frac{8\\pi^2}{15}\\)</li>
+</ul>
+The volume of the ball of radius \\(R\\) is \\(\\omega_n R^n\\).
+</div>
+
+<div class="env-block proof">
+<strong>Proof.</strong> Using spherical coordinates (Theorem 15.4.3), we compute
+\\[
+\\omega_n = \\int_{B_n} dm_n = \\int_0^1 r^{n-1} dr \\cdot \\int_{S^{n-1}} d\\sigma = \\frac{1}{n} \\cdot \\sigma_{n-1},
+\\]
+where \\(\\sigma_{n-1} = \\int_{S^{n-1}} d\\sigma\\) is the surface area of the unit sphere. To find \\(\\sigma_{n-1}\\), we use the Gaussian integral (see below). The \\(n\\)-dimensional Gaussian integral gives
+\\[
+\\int_{\\mathbb{R}^n} e^{-\\|x\\|^2} dm_n = \\pi^{n/2}.
+\\]
+Converting to spherical coordinates:
+\\[
+\\pi^{n/2} = \\sigma_{n-1} \\int_0^\\infty r^{n-1} e^{-r^2} dr = \\sigma_{n-1} \\cdot \\frac{\\Gamma(n/2)}{2}.
+\\]
+Hence \\(\\sigma_{n-1} = \\frac{2\\pi^{n/2}}{\\Gamma(n/2)}\\) and \\(\\omega_n = \\frac{\\sigma_{n-1}}{n} = \\frac{2\\pi^{n/2}}{n\\,\\Gamma(n/2)} = \\frac{\\pi^{n/2}}{\\Gamma(n/2 + 1)}\\), using \\(\\Gamma(s+1) = s\\,\\Gamma(s)\\). \\(\\square\\)
+</div>
+
+<div class="viz-placeholder" data-viz="viz-nball-volume"></div>
+
+<h3>The Gaussian Integral</h3>
+
+<div class="env-block theorem">
+<strong>Theorem 15.5.3 (Gaussian Integral in \\(\\mathbb{R}^n\\)).</strong> For any positive definite symmetric matrix \\(A\\),
+\\[
+\\int_{\\mathbb{R}^n} e^{-\\langle Ax, x \\rangle} dm_n(x) = \\frac{\\pi^{n/2}}{\\sqrt{\\det A}}.
+\\]
+In the special case \\(A = I\\):
+\\[
+\\int_{\\mathbb{R}^n} e^{-\\|x\\|^2} dm_n(x) = \\pi^{n/2}.
+\\]
+</div>
+
+<div class="env-block proof">
+<strong>Proof.</strong> <strong>Case \\(A = I\\):</strong> By Fubini's theorem,
+\\[
+\\int_{\\mathbb{R}^n} e^{-\\|x\\|^2} dm_n = \\prod_{k=1}^n \\int_{\\mathbb{R}} e^{-x_k^2} dx_k = \\left(\\sqrt{\\pi}\\right)^n = \\pi^{n/2}.
+\\]
+<strong>General case:</strong> Since \\(A\\) is positive definite and symmetric, write \\(A = O^\\top D O\\) where \\(O\\) is orthogonal and \\(D = \\mathrm{diag}(\\lambda_1, \\ldots, \\lambda_n)\\) with \\(\\lambda_k > 0\\). Set \\(y = O x\\), which preserves measure (\\(|\\det O| = 1\\)). Then \\(\\langle Ax, x \\rangle = \\sum \\lambda_k y_k^2\\) and
+\\[
+\\int_{\\mathbb{R}^n} e^{-\\langle Ax, x \\rangle} dm_n = \\prod_{k=1}^n \\int_{\\mathbb{R}} e^{-\\lambda_k y_k^2} dy_k = \\prod_{k=1}^n \\sqrt{\\frac{\\pi}{\\lambda_k}} = \\frac{\\pi^{n/2}}{\\sqrt{\\lambda_1 \\cdots \\lambda_n}} = \\frac{\\pi^{n/2}}{\\sqrt{\\det A}}.
+\\]
+\\(\\square\\)
+</div>
+
+<div class="viz-placeholder" data-viz="viz-gaussian-integral"></div>
+
+<h3>Surface Area of Spheres</h3>
+
+<div class="env-block theorem">
+<strong>Theorem 15.5.4 (Surface Area of \\(S^{n-1}\\)).</strong> The surface area (\\((n-1)\\)-dimensional measure) of the unit sphere \\(S^{n-1} = \\{x \\in \\mathbb{R}^n : \\|x\\| = 1\\}\\) is
+\\[
+\\sigma_{n-1} = n \\omega_n = \\frac{2\\pi^{n/2}}{\\Gamma(n/2)}.
+\\]
+In particular: \\(\\sigma_0 = 2\\) (two points), \\(\\sigma_1 = 2\\pi\\) (circumference), \\(\\sigma_2 = 4\\pi\\) (surface area of the 2-sphere).
+</div>
+
+<div class="env-block proof">
+<strong>Proof.</strong> We use the "onion" decomposition: the ball \\(B_n(R)\\) of radius \\(R\\) is a union of concentric spheres \\(rS^{n-1}\\), \\(0 \\le r \\le R\\). The volume of a thin shell of thickness \\(dr\\) at radius \\(r\\) is \\(\\sigma_{n-1} r^{n-1} dr\\). Integrating:
+\\[
+\\omega_n R^n = \\int_0^R \\sigma_{n-1} r^{n-1} dr = \\frac{\\sigma_{n-1} R^n}{n}.
+\\]
+Hence \\(\\sigma_{n-1} = n \\omega_n\\). Substituting the formula for \\(\\omega_n\\) gives the result. \\(\\square\\)
+</div>
+
+<h3>Volume of Ellipsoids</h3>
+
+<div class="env-block corollary">
+<strong>Corollary 15.5.5.</strong> The volume of the ellipsoid \\(E = \\{x \\in \\mathbb{R}^n : \\sum_{k=1}^n x_k^2/a_k^2 \\le 1\\}\\) is
+\\[
+m_n(E) = \\omega_n \\prod_{k=1}^n a_k.
+\\]
+</div>
+
+<div class="env-block proof">
+<strong>Proof.</strong> The linear map \\(T(x_1, \\ldots, x_n) = (a_1 x_1, \\ldots, a_n x_n)\\) maps the unit ball \\(B_n\\) onto \\(E\\), and \\(|\\det T| = \\prod a_k\\). \\(\\square\\)
+</div>
+
+<div class="env-block remark">
+<strong>Remark 15.5.6 (High-Dimensional Surprise).</strong> The volume \\(\\omega_n\\) of the unit ball first increases with \\(n\\), reaching a maximum near \\(n = 5\\), then decreases and tends to 0 as \\(n \\to \\infty\\). This counterintuitive fact is related to the concentration of measure phenomenon: in high dimensions, the mass of the unit cube \\([0,1]^n\\) is concentrated near the corners, far from the inscribed ball. More precisely, \\(\\omega_n \\sim \\frac{1}{\\sqrt{\\pi n}} \\left(\\frac{2\\pi e}{n}\\right)^{n/2} \\to 0\\) by Stirling's approximation.
+</div>
+
+
+<div class="env-block intuition">
+    <div class="env-title">Looking Ahead to Chapter 16</div>
+    <div class="env-body">
+        <p>The \\(L^2\\) Hilbert space theory from Chapter 9 and the integration machinery from Chapters 5-6 now come together in a spectacular application: Fourier series. Chapter 16 shows that the trigonometric system forms an orthonormal basis for \\(L^2[-\\pi, \\pi]\\), and every square-integrable periodic function can be decomposed into a sum of sines and cosines that converges in the \\(L^2\\) norm.</p>
+    </div>
+</div>
+
+`,
+            visualizations: [
+                {
+                    id: 'viz-nball-volume',
+                    title: 'Volume of the \\(n\\)-Ball vs. Dimension',
+                    setup(body, controls) {
+                        var engine = new VizEngine(body, {
+                            scale: 1,
+                            originX: 60,
+                            originY: null
+                        });
+                        // Override: use pixel coordinates directly
+                        var ctx = engine.ctx;
+                        var W = engine.width;
+                        var H = engine.height;
+
+                        var maxN = 20;
+                        var radius = 1.0;
+                        VizEngine.createSlider(controls, 'Radius R', 0.5, 3, radius, 0.1, function(v) { radius = v; });
+
+                        function gamma(z) {
+                            // Lanczos approximation
+                            if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * gamma(1 - z));
+                            z -= 1;
+                            var g = 7;
+                            var c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+                            var x = c[0];
+                            for (var i = 1; i < g + 2; i++) x += c[i] / (z + i);
+                            var t = z + g + 0.5;
+                            return Math.sqrt(2 * Math.PI) * Math.pow(t, z + 0.5) * Math.exp(-t) * x;
+                        }
+
+                        function ballVolume(n, R) {
+                            return Math.pow(Math.PI, n / 2) / gamma(n / 2 + 1) * Math.pow(R, n);
+                        }
+
+                        function draw() {
+                            // Background
+                            ctx.fillStyle = engine.colors.bg;
+                            ctx.fillRect(0, 0, W, H);
+
+                            // Compute volumes
+                            var volumes = [];
+                            var maxVol = 0;
+                            for (var n = 1; n <= maxN; n++) {
+                                var v = ballVolume(n, radius);
+                                volumes.push(v);
+                                if (v > maxVol) maxVol = v;
+                            }
+                            if (maxVol < 0.01) maxVol = 1;
+
+                            var leftMargin = 60;
+                            var rightMargin = 30;
+                            var topMargin = 40;
+                            var bottomMargin = 50;
+                            var plotW = W - leftMargin - rightMargin;
+                            var plotH = H - topMargin - bottomMargin;
+                            var barW = plotW / maxN * 0.7;
+
+                            // Axes
+                            ctx.strokeStyle = engine.colors.axis;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(leftMargin, topMargin);
+                            ctx.lineTo(leftMargin, topMargin + plotH);
+                            ctx.lineTo(leftMargin + plotW, topMargin + plotH);
+                            ctx.stroke();
+
+                            // Y-axis labels
+                            ctx.fillStyle = engine.colors.text;
+                            ctx.font = '10px -apple-system,sans-serif';
+                            ctx.textAlign = 'right';
+                            ctx.textBaseline = 'middle';
+                            var nTicks = 5;
+                            for (var i = 0; i <= nTicks; i++) {
+                                var val = maxVol * i / nTicks;
+                                var y = topMargin + plotH - plotH * i / nTicks;
+                                ctx.fillText(val.toFixed(2), leftMargin - 6, y);
+                                ctx.strokeStyle = engine.colors.grid;
+                                ctx.lineWidth = 0.5;
+                                ctx.beginPath();
+                                ctx.moveTo(leftMargin, y);
+                                ctx.lineTo(leftMargin + plotW, y);
+                                ctx.stroke();
+                            }
+
+                            // Bars
+                            for (var n = 0; n < maxN; n++) {
+                                var xc = leftMargin + plotW * (n + 0.5) / maxN;
+                                var barH = plotH * volumes[n] / maxVol;
+                                var col = (n + 1 <= 5) ? engine.colors.teal : ((n + 1 <= 10) ? engine.colors.blue : engine.colors.purple);
+                                ctx.fillStyle = col + '88';
+                                ctx.fillRect(xc - barW / 2, topMargin + plotH - barH, barW, barH);
+                                ctx.strokeStyle = col;
+                                ctx.lineWidth = 1;
+                                ctx.strokeRect(xc - barW / 2, topMargin + plotH - barH, barW, barH);
+
+                                // X label
+                                ctx.fillStyle = engine.colors.text;
+                                ctx.font = '10px -apple-system,sans-serif';
+                                ctx.textAlign = 'center';
+                                ctx.textBaseline = 'top';
+                                ctx.fillText('' + (n + 1), xc, topMargin + plotH + 4);
+                            }
+
+                            // Title
+                            ctx.fillStyle = engine.colors.white;
+                            ctx.font = '14px -apple-system,sans-serif';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'top';
+                            ctx.fillText('Volume of n-ball (R = ' + radius.toFixed(1) + ')', W / 2, 8);
+
+                            // X-axis label
+                            ctx.fillStyle = engine.colors.text;
+                            ctx.font = '12px -apple-system,sans-serif';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'top';
+                            ctx.fillText('Dimension n', W / 2, topMargin + plotH + 25);
+
+                            // Find peak
+                            var peakN = 1;
+                            var peakV = volumes[0];
+                            for (var i = 1; i < volumes.length; i++) {
+                                if (volumes[i] > peakV) { peakV = volumes[i]; peakN = i + 1; }
+                            }
+                            ctx.fillStyle = engine.colors.yellow;
+                            ctx.font = '11px -apple-system,sans-serif';
+                            ctx.textAlign = 'left';
+                            ctx.textBaseline = 'top';
+                            ctx.fillText('Peak at n=' + peakN + ': vol=' + peakV.toFixed(4), leftMargin + 10, topMargin + 5);
+                        }
+
+                        engine.animate(function() { draw(); });
+                        return engine;
+                    }
+                },
+                {
+                    id: 'viz-gaussian-integral',
+                    title: 'Gaussian in \\(\\mathbb{R}^2\\): Level Curves and Contour Deformation',
+                    setup(body, controls) {
+                        var engine = new VizEngine(body, { scale: 50 });
+                        var ctx = engine.ctx;
+
+                        var a11 = 1, a12 = 0, a22 = 1;
+                        VizEngine.createSlider(controls, 'A[1,1]', 0.2, 3, a11, 0.1, function(v) { a11 = v; });
+                        VizEngine.createSlider(controls, 'A[1,2]', -1.5, 1.5, a12, 0.1, function(v) { a12 = v; });
+                        VizEngine.createSlider(controls, 'A[2,2]', 0.2, 3, a22, 0.1, function(v) { a22 = v; });
+
+                        function draw() {
+                            engine.clear();
+                            engine.drawGrid();
+                            engine.drawAxes();
+
+                            var det = a11 * a22 - a12 * a12;
+                            if (det <= 0.01) {
+                                engine.screenText('Matrix is not positive definite (det <= 0)', engine.width / 2, engine.height / 2, engine.colors.red, 14, 'center', 'middle');
+                                return;
+                            }
+
+                            // Draw level curves of exp(-<Ax,x>)
+                            var levels = [0.9, 0.7, 0.5, 0.3, 0.1, 0.01];
+                            var levelColors = [engine.colors.blue, engine.colors.teal, engine.colors.green, engine.colors.yellow, engine.colors.orange, engine.colors.red];
+
+                            for (var li = 0; li < levels.length; li++) {
+                                var c = -Math.log(levels[li]); // <Ax,x> = c on this level
+                                // Ellipse: a11*x^2 + 2*a12*x*y + a22*y^2 = c
+                                // Parametrize via angle
+                                ctx.beginPath();
+                                var nPts = 100;
+                                var started = false;
+                                for (var k = 0; k <= nPts; k++) {
+                                    var t = 2 * Math.PI * k / nPts;
+                                    // For ellipse Ax = c, solve parametrically
+                                    // x = sqrt(c) * cos(t), y = sqrt(c) * sin(t) in transformed coords
+                                    // Use eigendecomposition: simpler to just trace
+                                    var ct = Math.cos(t), st = Math.sin(t);
+                                    var qf = a11 * ct * ct + 2 * a12 * ct * st + a22 * st * st;
+                                    if (qf < 0.001) continue;
+                                    var r = Math.sqrt(c / qf);
+                                    var px = r * ct, py = r * st;
+                                    var sp = engine.toScreen(px, py);
+                                    if (!started) { ctx.moveTo(sp[0], sp[1]); started = true; }
+                                    else ctx.lineTo(sp[0], sp[1]);
+                                }
+                                ctx.closePath();
+                                ctx.strokeStyle = levelColors[li];
+                                ctx.lineWidth = 1.5;
+                                ctx.stroke();
+                                ctx.fillStyle = levelColors[li] + '11';
+                                ctx.fill();
+                            }
+
+                            // Integral value
+                            var integralVal = Math.PI / Math.sqrt(det);
+
+                            engine.screenText('A = [' + a11.toFixed(1) + ', ' + a12.toFixed(1) + '; ' + a12.toFixed(1) + ', ' + a22.toFixed(1) + ']', engine.width / 2, 18, engine.colors.white, 13, 'center', 'top');
+                            engine.screenText('det(A) = ' + det.toFixed(3), engine.width / 2, 38, engine.colors.text, 12, 'center', 'top');
+                            engine.screenText('Integral = pi / sqrt(det A) = ' + integralVal.toFixed(4), engine.width / 2, 56, engine.colors.teal, 12, 'center', 'top');
+                        }
+
+                        engine.animate(function() { draw(); });
+                        return engine;
+                    }
+                }
+            ],
+            exercises: [
+                {
+                    question: 'Compute \\(\\omega_4\\), the volume of the unit ball in \\(\\mathbb{R}^4\\), using the formula \\(\\omega_n = \\pi^{n/2} / \\Gamma(n/2 + 1)\\).',
+                    hint: 'Use \\(\\Gamma(3) = 2! = 2\\).',
+                    solution: 'For \\(n = 4\\): \\(\\omega_4 = \\frac{\\pi^{4/2}}{\\Gamma(4/2 + 1)} = \\frac{\\pi^2}{\\Gamma(3)} = \\frac{\\pi^2}{2! } = \\frac{\\pi^2}{2}\\).'
+                },
+                {
+                    question: 'Compute the famous Gaussian integral \\(\\int_{-\\infty}^\\infty e^{-x^2} dx = \\sqrt{\\pi}\\) using the polar coordinates method.',
+                    hint: 'Let \\(I = \\int_{-\\infty}^\\infty e^{-x^2} dx\\). Compute \\(I^2 = \\iint_{\\mathbb{R}^2} e^{-(x^2+y^2)} dx\\, dy\\) using polar coordinates.',
+                    solution: 'Let \\(I = \\int_{-\\infty}^\\infty e^{-x^2} dx\\). Then \\[I^2 = \\int_{-\\infty}^\\infty \\int_{-\\infty}^\\infty e^{-(x^2+y^2)} dx\\, dy = \\int_0^{2\\pi} \\int_0^\\infty e^{-r^2} r\\, dr\\, d\\theta = 2\\pi \\left[-\\frac{1}{2}e^{-r^2}\\right]_0^\\infty = 2\\pi \\cdot \\frac{1}{2} = \\pi.\\] Since \\(I > 0\\), we conclude \\(I = \\sqrt{\\pi}\\).'
+                },
+                {
+                    question: 'Show that \\(\\omega_n \\to 0\\) as \\(n \\to \\infty\\). (Hint: use Stirling\'s approximation \\(\\Gamma(s+1) \\sim \\sqrt{2\\pi s}\\,(s/e)^s\\).)',
+                    hint: 'Substitute Stirling into \\(\\omega_n = \\pi^{n/2} / \\Gamma(n/2 + 1)\\) and analyze the leading behavior.',
+                    solution: 'By Stirling, \\(\\Gamma(n/2 + 1) \\sim \\sqrt{2\\pi \\cdot n/2} \\cdot (n/(2e))^{n/2} = \\sqrt{\\pi n} \\cdot (n/(2e))^{n/2}\\). Therefore \\[\\omega_n = \\frac{\\pi^{n/2}}{\\Gamma(n/2+1)} \\sim \\frac{\\pi^{n/2}}{\\sqrt{\\pi n} \\cdot (n/(2e))^{n/2}} = \\frac{1}{\\sqrt{\\pi n}} \\left(\\frac{2\\pi e}{n}\\right)^{n/2}.\\] For large \\(n\\), \\(2\\pi e / n < 1\\) (specifically for \\(n > 2\\pi e \\approx 17.1\\)), so the factor \\((2\\pi e / n)^{n/2} \\to 0\\) exponentially. Hence \\(\\omega_n \\to 0\\).'
+                },
+                {
+                    question: 'Compute \\(\\int_{\\mathbb{R}^3} e^{-2(x^2 + y^2 + z^2) + 2xy}\\, dx\\, dy\\, dz\\).',
+                    hint: 'Write the exponent as \\(-\\langle Ax, x \\rangle\\) and find the matrix \\(A\\). Then apply Theorem 15.5.3.',
+                    solution: 'The exponent is \\(-(2x^2 + 2y^2 + 2z^2 - 2xy) = -\\langle Ax, x \\rangle\\) where \\(A = \\begin{pmatrix} 2 & -1 & 0 \\\\ -1 & 2 & 0 \\\\ 0 & 0 & 2 \\end{pmatrix}\\). The determinant is \\(\\det A = 2(4-1) - (-1)(-2) + 0 = 6 - 2 = 4\\). Wait, let me recompute: expanding along the third row, \\(\\det A = 2 \\det\\begin{pmatrix} 2 & -1 \\\\ -1 & 2\\end{pmatrix} = 2(4-1) = 6\\). Actually: cofactor expansion along row 3: \\(\\det A = 2 \\cdot (2 \\cdot 2 - (-1)(-1)) = 2 \\cdot 3 = 6\\). By Theorem 15.5.3, the integral is \\(\\pi^{3/2} / \\sqrt{6}\\).'
+                },
+                {
+                    question: 'Use the change of variables formula to find the volume of the ellipsoid \\(\\{(x,y,z) : x^2/4 + y^2/9 + z^2/16 \\le 1\\}\\).',
+                    hint: 'The ellipsoid is the image of the unit ball under a diagonal linear map.',
+                    solution: 'The ellipsoid is \\(T(B_3)\\) where \\(T = \\mathrm{diag}(2, 3, 4)\\). By Corollary 15.5.5, \\(m_3(E) = \\omega_3 \\cdot 2 \\cdot 3 \\cdot 4 = \\frac{4\\pi}{3} \\cdot 24 = 32\\pi\\).'
+                }
+            ]
+        }
+    ]
+});
